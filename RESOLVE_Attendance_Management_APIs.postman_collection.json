@@ -1,0 +1,1447 @@
+{
+	"info": {
+		"_postman_id": "resolve-attendance-apis",
+		"name": "RESOLVE Attendance Management APIs",
+		"description": "Complete API collection for RESOLVE Attendance Management System with biometric device integration, geofencing, and comprehensive workforce management features.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "resolve-attendance-system",
+		"version": {
+			"major": 1,
+			"minor": 0,
+			"patch": 0
+		}
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{jwt_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://your-replit-app.replit.app",
+			"type": "string"
+		},
+		{
+			"key": "jwt_token",
+			"value": "your_jwt_token_here",
+			"type": "string"
+		},
+		{
+			"key": "org_id",
+			"value": "82",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "🏥 Health & Core",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						}
+					}
+				},
+				{
+					"name": "Test Route",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/test",
+							"host": ["{{base_url}}"],
+							"path": ["api", "test"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🔐 Authentication",
+			"item": [
+				{
+					"name": "Get User Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/user",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "user"]
+						}
+					}
+				},
+				{
+					"name": "Login with Token",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/id/{{jwt_token}}",
+							"host": ["{{base_url}}"],
+							"path": ["id", "{{jwt_token}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "👥 Employee Management",
+			"item": [
+				{
+					"name": "Get Employees (Direct API)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/employees-api-data",
+							"host": ["{{base_url}}"],
+							"path": ["employees-api-data"]
+						}
+					}
+				},
+				{
+					"name": "Get Employees",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employees",
+							"host": ["{{base_url}}"],
+							"path": ["api", "employees"]
+						}
+					}
+				},
+				{
+					"name": "Create Employee",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@company.com\",\n  \"department\": \"Engineering\",\n  \"position\": \"Software Developer\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employees",
+							"host": ["{{base_url}}"],
+							"path": ["api", "employees"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "📅 Calendar Year & Configuration",
+			"item": [
+				{
+					"name": "Get Calendar Year",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/config/calendar-year",
+							"host": ["{{base_url}}"],
+							"path": ["api", "config", "calendar-year"]
+						}
+					}
+				},
+				{
+					"name": "Advance Calendar Year",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"newYear\": 2025\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/config/calendar-year/advance",
+							"host": ["{{base_url}}"],
+							"path": ["api", "config", "calendar-year", "advance"]
+						}
+					}
+				},
+				{
+					"name": "Get Attendance Period",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/config/attendance-period",
+							"host": ["{{base_url}}"],
+							"path": ["api", "config", "attendance-period"]
+						}
+					}
+				},
+				{
+					"name": "Get Period Shift Config",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/config/period_shift",
+							"host": ["{{base_url}}"],
+							"path": ["api", "config", "period_shift"]
+						}
+					}
+				},
+				{
+					"name": "Create Period Shift Config",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"periodName\": \"Q1 2025\",\n  \"startDate\": \"2025-01-01\",\n  \"endDate\": \"2025-03-31\",\n  \"shifts\": []\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/config/period_shift",
+							"host": ["{{base_url}}"],
+							"path": ["api", "config", "period_shift"]
+						}
+					}
+				},
+				{
+					"name": "Get Shift Configuration",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/config/shift-configuration",
+							"host": ["{{base_url}}"],
+							"path": ["api", "config", "shift-configuration"]
+						}
+					}
+				},
+				{
+					"name": "Create Shift Configuration",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"shiftName\": \"Morning Shift\",\n  \"startTime\": \"09:00\",\n  \"endTime\": \"17:00\",\n  \"description\": \"Standard morning shift\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/config/shift-configuration",
+							"host": ["{{base_url}}"],
+							"path": ["api", "config", "shift-configuration"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "⏰ Attendance Management",
+			"item": [
+				{
+					"name": "Clock In",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"user123\",\n  \"method\": \"biometric\",\n  \"location\": \"Office Main Entry\",\n  \"deviceInfo\": \"ZK-H5-001\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/attendance/clock-in",
+							"host": ["{{base_url}}"],
+							"path": ["api", "attendance", "clock-in"]
+						}
+					}
+				},
+				{
+					"name": "Clock Out",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"user123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/attendance/clock-out",
+							"host": ["{{base_url}}"],
+							"path": ["api", "attendance", "clock-out"]
+						}
+					}
+				},
+				{
+					"name": "Get Today's Attendance",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/attendance/today",
+							"host": ["{{base_url}}"],
+							"path": ["api", "attendance", "today"]
+						}
+					}
+				},
+				{
+					"name": "Get Attendance Records",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/attendance/records?startDate=2025-01-01&endDate=2025-01-31",
+							"host": ["{{base_url}}"],
+							"path": ["api", "attendance", "records"],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2025-01-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-01-31"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Attendance Stats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/attendance/stats",
+							"host": ["{{base_url}}"],
+							"path": ["api", "attendance", "stats"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🔄 Shift Management",
+			"item": [
+				{
+					"name": "Get Shifts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/shifts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shifts"]
+						}
+					}
+				},
+				{
+					"name": "Create Shift",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Morning Shift\",\n  \"startTime\": \"09:00\",\n  \"endTime\": \"17:00\",\n  \"description\": \"Standard morning shift\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shifts"]
+						}
+					}
+				},
+				{
+					"name": "Update Shift",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Updated Morning Shift\",\n  \"startTime\": \"08:30\",\n  \"endTime\": \"17:30\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shifts", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Shift",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/shifts/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "shifts", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "📍 Geofence Management",
+			"item": [
+				{
+					"name": "Get Geofence Locations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/geofence-locations",
+							"host": ["{{base_url}}"],
+							"path": ["api", "geofence-locations"]
+						}
+					}
+				},
+				{
+					"name": "Get Geofence Location by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/geofence-locations/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "geofence-locations", "1"]
+						}
+					}
+				},
+				{
+					"name": "Create Geofence Location",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Main Office\",\n  \"latitude\": 28.6139,\n  \"longitude\": 77.2090,\n  \"radius\": 100,\n  \"address\": \"New Delhi, India\",\n  \"description\": \"Main office location\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/geofence-locations",
+							"host": ["{{base_url}}"],
+							"path": ["api", "geofence-locations"]
+						}
+					}
+				},
+				{
+					"name": "Update Geofence Location",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Updated Office Location\",\n  \"radius\": 150\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/geofence-locations/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "geofence-locations", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Geofence Location",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/geofence-locations/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "geofence-locations", "1"]
+						}
+					}
+				},
+				{
+					"name": "Geofence Test",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/geofence-test",
+							"host": ["{{base_url}}"],
+							"path": ["geofence-test"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🏢 Business Hours Management",
+			"item": [
+				{
+					"name": "Get Business Hours",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/business-hours",
+							"host": ["{{base_url}}"],
+							"path": ["api", "business-hours"]
+						}
+					}
+				},
+				{
+					"name": "Create Business Hours",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dayOfWeek\": \"Monday\",\n  \"startTime\": \"09:00\",\n  \"endTime\": \"18:00\",\n  \"isWorkingDay\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/business-hours",
+							"host": ["{{base_url}}"],
+							"path": ["api", "business-hours"]
+						}
+					}
+				},
+				{
+					"name": "Update Business Hours",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"startTime\": \"08:30\",\n  \"endTime\": \"17:30\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/business-hours/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "business-hours", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Business Hours",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/business-hours/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "business-hours", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "☕ Break Management",
+			"item": [
+				{
+					"name": "Get Break Management",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/break-management",
+							"host": ["{{base_url}}"],
+							"path": ["api", "break-management"]
+						}
+					}
+				},
+				{
+					"name": "Create Break",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Lunch Break\",\n  \"type\": \"fixed\",\n  \"duration\": 60,\n  \"startTime\": \"12:00\",\n  \"description\": \"Standard lunch break\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/break-management",
+							"host": ["{{base_url}}"],
+							"path": ["api", "break-management"]
+						}
+					}
+				},
+				{
+					"name": "Update Break",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"duration\": 45\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/break-management/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "break-management", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Break",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/break-management/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "break-management", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "💼 Working Methods",
+			"item": [
+				{
+					"name": "Get Working Methods",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/working-methods",
+							"host": ["{{base_url}}"],
+							"path": ["api", "working-methods"]
+						}
+					}
+				},
+				{
+					"name": "Create Working Method",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Remote Work\",\n  \"description\": \"Work from home arrangement\",\n  \"isActive\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/working-methods",
+							"host": ["{{base_url}}"],
+							"path": ["api", "working-methods"]
+						}
+					}
+				},
+				{
+					"name": "Update Working Method",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"description\": \"Updated remote work policy\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/working-methods/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "working-methods", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Working Method",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/working-methods/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "working-methods", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🎯 Recording Modes",
+			"item": [
+				{
+					"name": "Get Recording Modes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/recording-modes",
+							"host": ["{{base_url}}"],
+							"path": ["api", "recording-modes"]
+						}
+					}
+				},
+				{
+					"name": "Create Recording Mode",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"category\": \"Biometric\",\n  \"type\": \"Fingerprint\",\n  \"subType\": [\"Optical\", \"Capacitive\"],\n  \"description\": \"Fingerprint scanner\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/recording-modes",
+							"host": ["{{base_url}}"],
+							"path": ["api", "recording-modes"]
+						}
+					}
+				},
+				{
+					"name": "Update Recording Mode",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"description\": \"Updated fingerprint scanner\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/recording-modes/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "recording-modes", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Recording Mode",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/recording-modes/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "recording-modes", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "📱 Communication Channels",
+			"item": [
+				{
+					"name": "Get Communication Channels",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/communication-channels",
+							"host": ["{{base_url}}"],
+							"path": ["api", "communication-channels"]
+						}
+					}
+				},
+				{
+					"name": "Create Communication Channel",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Email Notifications\",\n  \"type\": \"email\",\n  \"isActive\": true,\n  \"configuration\": {\n    \"smtpServer\": \"smtp.company.com\",\n    \"port\": 587\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/communication-channels",
+							"host": ["{{base_url}}"],
+							"path": ["api", "communication-channels"]
+						}
+					}
+				},
+				{
+					"name": "Update Communication Channel",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"isActive\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/communication-channels",
+							"host": ["{{base_url}}"],
+							"path": ["api", "communication-channels"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🔔 Attendance Notifications",
+			"item": [
+				{
+					"name": "Get Attendance Notifications",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/attendance-notifications",
+							"host": ["{{base_url}}"],
+							"path": ["api", "attendance-notifications"]
+						}
+					}
+				},
+				{
+					"name": "Create Attendance Notification",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"rule\": \"Late Arrival\",\n  \"condition\": \"greater_than\",\n  \"conditionValue\": \"09:15\",\n  \"instanceType\": \"every_instance\",\n  \"communicationChannel\": \"email\",\n  \"recipient\": \"manager@company.com\",\n  \"message\": \"Employee arrived late\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/attendance-notifications",
+							"host": ["{{base_url}}"],
+							"path": ["api", "attendance-notifications"]
+						}
+					}
+				},
+				{
+					"name": "Update Attendance Notification",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"conditionValue\": \"09:30\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/attendance-notifications/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "attendance-notifications", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Attendance Notification",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/attendance-notifications/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "attendance-notifications", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "⏱️ Attendance Process Scheduler",
+			"item": [
+				{
+					"name": "Get Attendance Process Scheduler",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/attendance-process-scheduler",
+							"host": ["{{base_url}}"],
+							"path": ["api", "attendance-process-scheduler"]
+						}
+					}
+				},
+				{
+					"name": "Create Attendance Process Schedule",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Daily Attendance Process\",\n  \"schedule\": \"0 22 * * *\",\n  \"processType\": \"daily_calculation\",\n  \"isActive\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/attendance-process-scheduler",
+							"host": ["{{base_url}}"],
+							"path": ["api", "attendance-process-scheduler"]
+						}
+					}
+				},
+				{
+					"name": "Update Attendance Process Schedule",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"schedule\": \"0 23 * * *\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/attendance-process-scheduler/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "attendance-process-scheduler", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Attendance Process Schedule",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/attendance-process-scheduler/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "attendance-process-scheduler", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🏗️ Framework Management",
+			"item": [
+				{
+					"name": "Get Frameworks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/frameworks",
+							"host": ["{{base_url}}"],
+							"path": ["api", "frameworks"]
+						}
+					}
+				},
+				{
+					"name": "Create Framework",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Standard Framework\",\n  \"description\": \"Standard attendance framework\",\n  \"isActive\": true,\n  \"rules\": []\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/frameworks",
+							"host": ["{{base_url}}"],
+							"path": ["api", "frameworks"]
+						}
+					}
+				},
+				{
+					"name": "Update Framework",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"description\": \"Updated framework description\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/frameworks/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "frameworks", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Framework",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/frameworks/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "frameworks", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "🔒 Biometric Device Integration",
+			"item": [
+				{
+					"name": "Get Biometric Integrations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/biometric/integrations",
+							"host": ["{{base_url}}"],
+							"path": ["api", "biometric", "integrations"]
+						}
+					}
+				},
+				{
+					"name": "Get Biometric Integration by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/biometric/integrations/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "biometric", "integrations", "1"]
+						}
+					}
+				},
+				{
+					"name": "Create Biometric Integration",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Office Biometric Scanner\",\n  \"integrationType\": \"database\",\n  \"provider\": \"ZKTeco\",\n  \"modelName\": \"ZK-H5\",\n  \"serialNumber\": \"ZK001234\",\n  \"description\": \"Main office biometric scanner\",\n  \"location\": \"Building A - Main Entry\",\n  \"configuration\": {\n    \"hostName\": \"192.168.1.100\",\n    \"portNumber\": 3306,\n    \"user\": \"biometric_user\",\n    \"databaseType\": \"mysql\"\n  },\n  \"syncSettings\": {\n    \"isSyncLive\": true,\n    \"syncFrequency\": 60,\n    \"syncType\": \"employee_number\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/biometric/integrations",
+							"host": ["{{base_url}}"],
+							"path": ["api", "biometric", "integrations"]
+						}
+					}
+				},
+				{
+					"name": "Update Biometric Integration",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"description\": \"Updated biometric scanner description\",\n  \"location\": \"Building A - Updated Location\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/biometric/integrations/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "biometric", "integrations", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Biometric Integration",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/biometric/integrations/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "biometric", "integrations", "1"]
+						}
+					}
+				},
+				{
+					"name": "Sync Biometric Integration",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/biometric/integrations/1/sync",
+							"host": ["{{base_url}}"],
+							"path": ["api", "biometric", "integrations", "1", "sync"]
+						}
+					}
+				},
+				{
+					"name": "Test Biometric Integration",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/biometric/integrations/1/test",
+							"host": ["{{base_url}}"],
+							"path": ["api", "biometric", "integrations", "1", "test"]
+						}
+					}
+				},
+				{
+					"name": "Get Sync Logs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/biometric/sync-logs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "biometric", "sync-logs"]
+						}
+					}
+				},
+				{
+					"name": "Get Alert Configuration",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/biometric/alert-config",
+							"host": ["{{base_url}}"],
+							"path": ["api", "biometric", "alert-config"]
+						}
+					}
+				},
+				{
+					"name": "Update Alert Configuration",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"deviceOfflineAlerts\": true,\n  \"syncFailureAlerts\": true,\n  \"emailNotifications\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/biometric/alert-config",
+							"host": ["{{base_url}}"],
+							"path": ["api", "biometric", "alert-config"]
+						}
+					}
+				},
+				{
+					"name": "Get Dashboard Stats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/biometric/dashboard-stats",
+							"host": ["{{base_url}}"],
+							"path": ["api", "biometric", "dashboard-stats"]
+						}
+					}
+				},
+				{
+					"name": "Post Sync Data",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"deviceId\": \"ZK001234\",\n  \"employeeId\": \"EMP001\",\n  \"recordedDate\": \"2025-01-15\",\n  \"punchTimes\": [\"09:00:00\", \"17:00:00\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/biometric/sync-data",
+							"host": ["{{base_url}}"],
+							"path": ["api", "biometric", "sync-data"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "📊 Map API Logs",
+			"item": [
+				{
+					"name": "Get Map API Logs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/map-api-logs?page=1&pageSize=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "map-api-logs"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Map API Log Filters",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/map-api-logs/filters",
+							"host": ["{{base_url}}"],
+							"path": ["api", "map-api-logs", "filters"]
+						}
+					}
+				},
+				{
+					"name": "Create Map API Log",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"geocoding\",\n  \"endpoint\": \"/api/geocode\",\n  \"requestData\": {\n    \"address\": \"New Delhi, India\"\n  },\n  \"responseData\": {\n    \"lat\": 28.6139,\n    \"lng\": 77.2090\n  },\n  \"status\": \"success\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/map-api-logs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "map-api-logs"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "👨‍💼 Roles Management",
+			"item": [
+				{
+					"name": "Get Roles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/roles",
+							"host": ["{{base_url}}"],
+							"path": ["api", "roles"]
+						}
+					}
+				},
+				{
+					"name": "Create Role",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"HR Manager\",\n  \"permissions\": [\"read_attendance\", \"manage_employees\"],\n  \"description\": \"HR management role\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/roles",
+							"host": ["{{base_url}}"],
+							"path": ["api", "roles"]
+						}
+					}
+				},
+				{
+					"name": "Update Role",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"description\": \"Updated HR management role\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/roles/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "roles", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Role",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/roles/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "roles", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "📄 Template Downloads",
+			"item": [
+				{
+					"name": "Download Database Integration Template",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/database-integration/template",
+							"host": ["{{base_url}}"],
+							"path": ["api", "database-integration", "template"]
+						}
+					}
+				},
+				{
+					"name": "Download API Integration Template",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/api-integration/template",
+							"host": ["{{base_url}}"],
+							"path": ["api", "api-integration", "template"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// You can add pre-request scripts here if needed"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// You can add test scripts here if needed"
+				]
+			}
+		}
+	]
+}

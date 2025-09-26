@@ -1,0 +1,17 @@
+{
+  "watch": [
+    ".",
+    "../shared"
+  ],
+  "ext": "ts,js,json",
+  "ignore": [
+    "node_modules",
+    "dist",
+    "*.test.ts",
+    "*.spec.ts"
+  ],
+  "delay": 1000,
+  "env": {
+    "NODE_ENV": "development"
+  }
+}
